@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Bot, Sparkles, Film, Clapperboard, Image, Mic2, Settings2, Send, Play, Clock3, CheckCircle2, Circle, Loader2, ChevronDown, WandSparkles, Layers3, Video, Users, Download, Plus, ArrowUpRight } from 'lucide-react';
+import { Bot, Sparkles, Film, Clapperboard, Image, Mic2, Settings2, Send, Play, Clock3, CheckCircle2, Circle, Loader2, ChevronDown, WandSparkles, Layers3, Video, Users, Cuboid, Download, Plus, ArrowUpRight } from 'lucide-react';
 
 type Agent = { id:string; name:string; team:string; specialty:string };
 type Plan = { coordinator:string; totalAgents:number; selectedAgents:Agent[]; task:string; status?:string; note?:string; result?:string };
