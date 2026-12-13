@@ -50,7 +50,7 @@ export default function AssistantPage() {
       {error && <div className="assistant-error"><AlertCircle size={16}/><span>{error}</span></div>}
       <div ref={endRef}/>
       <form className="assistant-composer" onSubmit={e => { e.preventDefault(); void sendMessage(); }}><textarea value={input} onChange={e => setInput(e.target.value)} placeholder="Tell your assistant what you want to create…" rows={2} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void sendMessage(); } }}/><button type="submit" disabled={!input.trim() || busy} aria-label="Send message"><Send size={18}/></button></form>
-      <p className="assistant-footnote">Chat history is saved in this browser. AI replies require a connected backend; never put a secret API key in frontend code.</p>
+      <p className="assistant-footnote">Chat history is saved in this browser. Starter API mode is active; full generative AI needs a model provider configured securely on the server.</p>
     </div>
   </section>;
 }
