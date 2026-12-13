@@ -3,7 +3,7 @@ import { Bot, Send, Sparkles, User, Trash2, AlertCircle } from 'lucide-react';
 
 type Message = { role: 'user' | 'assistant'; content: string; id: string };
 const STORAGE_KEY = 'creator-studio-assistant-chat';
-const API_URL = import.meta.env.VITE_ASSISTANT_API_URL as string | undefined;
+const API_URL = '/api/assistant';
 
 export default function AssistantPage() {
   const [messages, setMessages] = useState<Message[]>(() => {
@@ -23,10 +23,6 @@ export default function AssistantPage() {
     const userMessage: Message = { role: 'user', content: prompt, id: crypto.randomUUID() };
     const next = [...messages, userMessage];
     setMessages(next); setInput(''); setError('');
-    if (!API_URL) {
-      setError('Assistant ka interface ready hai, lekin AI backend abhi connect nahi hai. Backend URL aur secure AI API key configure karni hogi.');
-      return;
-    }
     setBusy(true);
     try {
       const response = await fetch(API_URL, {
