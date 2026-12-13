@@ -1,9 +1,11 @@
-# AI Creator Studio
+# AgentStudio (Creator Bharat workspace)
 
 A private, responsive creative workspace for mobile and desktop. The project is being developed for one owner first; do not deploy publicly until the owner explicitly chooses hosting.
 
 ## Current development features
-- Responsive dashboard, project list and local project drafts.
+- Responsive Creator Bharat dashboard and new AgentStudio dark production dashboard.
+- Script input with 2D Documentary / 3D Cartoon selection, 1/5/15/30/60-minute duration, language and visual style controls.
+- AgentStudio dashboard calls the existing agent-dispatch API and displays the returned specialist plan.
 - AI Assistant chat UI with browser-local chat history.
 - Express API with health, assistant, agent-directory and agent-dispatch endpoints.
 - 100 specialist role definitions grouped into 10 teams, coordinated by one orchestrator.
@@ -13,7 +15,7 @@ A private, responsive creative workspace for mobile and desktop. The project is 
 ## Important status
 The 100 agents are specialist role definitions coordinated by one orchestrator, not 100 independent AI models. Without model environment variables, the API runs a local planner and returns transparent task plans; it does not generate full AI content. A real AI model must be selected/hosted and configured before generative chat and production plans work.
 
-The AI Video page currently creates a production plan only. It does not yet create a finished video. The 3D scene editor, Mixamo asset import/retargeting, timeline, renderer, audio pipeline and video export still need implementation and runtime testing.
+The AgentStudio Generate action currently creates a specialist production plan only. It does not yet queue a real render job or create a finished video. It does not yet create a finished video. The 3D scene editor, Mixamo asset import/retargeting, timeline, renderer, audio pipeline and video export still need implementation and runtime testing.
 
 ## Run locally
 ```bash
