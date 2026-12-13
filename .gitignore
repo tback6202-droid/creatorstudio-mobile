@@ -3,3 +3,13 @@ dist/
 .env
 .env.*
 !.env.example
+
+.next/
+.turbo/
+build/
+coverage/
+uploads/
+storage/
+.tmp/
+*.log
+.DS_Store
