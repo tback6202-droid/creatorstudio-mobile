@@ -24,3 +24,39 @@
 
 /* Creator Bharat brand refinement */
 .brand{gap:11px}.brand-mark{background:linear-gradient(140deg,#b18cff,#7045c7);box-shadow:0 8px 24px #8056d544;border:1px solid #d8c5ff55}.brand>span{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:750;letter-spacing:-.65px}.brand-light{color:#c5a9ff!important}.brand small{letter-spacing:1.65px!important;font-size:8px!important}.avatar,.top-avatar{background:linear-gradient(145deg,#a987ef,#6040a5)!important;color:#fff!important;font-weight:800}
+
+
+/* Creator Bharat — Stage 2 professional UI polish */
+:root{--brand:#a98af5;--brand-soft:#c8b5ff;--surface:#1a1924;--surface-raised:#201e2c}
+body{background:#101018}
+button{transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.sidebar{background:linear-gradient(180deg,#171620 0%,#13131b 100%);box-shadow:10px 0 35px #00000012}
+.brand{margin-bottom:35px}
+.nav-item{font-weight:500;letter-spacing:.05px}
+.nav-item.active{background:linear-gradient(90deg,#352a4d,#242132);color:#d7c7ff}
+.new-project,.primary-button{background:linear-gradient(115deg,#a88af3,#7954d0);box-shadow:0 8px 22px #7954d033}
+.new-project:hover,.primary-button:hover{transform:translateY(-1px);box-shadow:0 11px 27px #7954d055}
+.topbar{background:#12121aee;backdrop-filter:blur(14px);position:sticky;top:0;z-index:3}
+.searchbox:focus-within{border-color:#8068b5;box-shadow:0 0 0 3px #9b7afa16}
+.page-content{padding-top:40px}
+.welcome-row h1{line-height:1.12}
+.hero-card{box-shadow:0 18px 55px #08061030;background:radial-gradient(ellipse at 78% 38%,#59417f 0,#302541 34%,#1c1a29 76%)}
+.hero-card:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff08 70%,transparent)}
+.orb-core{border:1px solid #ffffff55}
+.tool-card{min-height:70px;background:linear-gradient(145deg,#1d1c28,#191923)}
+.tool-card:hover{background:#242132;box-shadow:0 9px 25px #0003}
+.project-card{background:linear-gradient(155deg,#1d1c27,#171720)}
+.project-thumb{isolation:isolate}
+.project-thumb:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#09091055)}
+.project-thumb>svg{filter:drop-shadow(0 5px 12px #0005)}
+.project-info strong{font-size:12px}
+.section-heading h2{font-size:18px}
+.workspace-panel,.assistant-chat,.command-chat,.board-panel,.visual-editor{box-shadow:0 12px 35px #0002}
+.workspace-panel textarea:focus,.project-name-input:focus,.assistant-composer:focus-within,.command-input:focus-within{box-shadow:0 0 0 3px #a78bfa18}
+.stage-row{transition:border-color .2s,background .2s}
+.stage-row:hover{border-color:#51456a}
+.asset-category-grid article,.studio-feature-grid article{transition:transform .2s,border-color .2s,background .2s}
+.asset-category-grid article:hover,.studio-feature-grid article:hover{transform:translateY(-2px);border-color:#66528d;background:#201e2b}
+.create-modal{box-shadow:0 25px 90px #000a}
+@media(min-width:1200px){.page-content{padding-left:48px;padding-right:48px}.hero-card{min-height:270px}.project-thumb{height:140px}}
+@media(max-width:700px){.page-content{padding-top:25px}.hero-card{box-shadow:0 12px 35px #0004}.topbar{background:#12121af5}.searchbox{width:32px}.searchbox:focus-within{width:150px;background:#171720;padding:0 9px}.searchbox:focus-within input{display:block}.project-thumb{height:155px}footer{font-size:9px}}
