@@ -1,12 +1,19 @@
 # AI Creator Studio
 
-An all-in-one, mobile-first creative studio for planning, designing, and producing videos and animations.
+A private, responsive creative workspace for mobile and desktop. The project is being developed for one owner first; do not deploy publicly until the owner explicitly chooses hosting.
 
-## Phase 1 — Starter workspace
-- Mobile-first dashboard
-- Creative project cards and quick actions
-- Responsive navigation
-- React + TypeScript + Vite
+## Current development features
+- Responsive dashboard, project list and local project drafts.
+- AI Assistant chat UI with browser-local chat history.
+- Express API with health, assistant, agent-directory and agent-dispatch endpoints.
+- 100 specialist role definitions grouped into 10 teams, coordinated by one orchestrator.
+- AI Video workspace that sends a prompt to the orchestrator and displays selected specialist roles plus a production workflow.
+- Optional server-side connection to an OpenAI-compatible model endpoint. API keys stay in server environment variables.
+
+## Important status
+The 100 agents are specialist role definitions coordinated by one orchestrator, not 100 independent AI models. Without model environment variables, the API runs a local planner and returns transparent task plans; it does not generate full AI content. A real AI model must be selected/hosted and configured before generative chat and production plans work.
+
+The AI Video page currently creates a production plan only. It does not yet create a finished video. The 3D scene editor, Mixamo asset import/retargeting, timeline, renderer, audio pipeline and video export still need implementation and runtime testing.
 
 ## Run locally
 ```bash
@@ -14,18 +21,28 @@ npm install
 npm run dev
 ```
 
-The dev command starts the Vite website and the Assistant API server together. The API is available at `/api/health` and `/api/assistant`.
+The dev command starts the Vite website and Express API together. API endpoints:
+- `GET /api/health`
+- `GET /api/agents`
+- `POST /api/agents/dispatch` with `{ "task": "..." }`
+- `POST /api/assistant` with a `messages` array
 
-### Assistant API modes
-- Starter mode works without a paid AI key and returns basic creator-workflow guidance; it is not a full generative AI model.
-- To connect a compatible AI provider, set `AI_PROVIDER_URL`, `AI_PROVIDER_KEY`, and `AI_MODEL` as server environment variables. Never put provider secrets in frontend variables or commit a real `.env` file.
+## Optional model connection
+Set these as server environment variables:
+- `AI_PROVIDER_URL`
+- `AI_PROVIDER_KEY`
+- `AI_MODEL`
 
-## Roadmap
-1. Starter workspace and navigation
-2. Story/script and storyboard tools
-3. Asset and character library
-4. Timeline-based video editor
-5. AI generation and voice integrations
-6. Export, cloud sync, and collaboration
+Never put secrets in frontend variables or commit a real `.env` file. The example configuration is in `.env.example`.
 
-> AI generation, rendering, and cloud features will be added in later phases with their required services and API credentials.
+## Build roadmap
+1. Finish and test the private workspace and agent orchestration.
+2. Choose and host an open-source language model; connect it securely to the API.
+3. Build script, storyboard and prompt-generation workflows.
+4. Add a 3D viewport and compatible character/animation asset import (including Mixamo assets subject to their license).
+5. Build a timeline, camera, lighting and scene controls.
+6. Implement rendering, audio, subtitles and video export.
+7. Add private authentication, persistent database and owner-controlled hosting.
+
+## Verification
+A GitHub commit means code is saved to the repository; it does not mean the app has been built, runtime-tested, or deployed. Test with `npm run build` and `npm run dev` before treating a feature as verified.
