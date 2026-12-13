@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import WorkspacePage from './WorkspacePage';
 import AssistantPage from './AssistantPage';
 import StudioPage from './StudioPage';
+import AgentStudioPage from './AgentStudioPage';
 import {
   WandSparkles, Clapperboard, Film, Image, Mic2, FolderOpen,
   Plus, Search, Bell, Settings, LayoutDashboard, Sparkles,
@@ -27,7 +28,7 @@ const tools = [
 ];
 
 export default function App() {
-  const [active, setActive] = useState('Overview');
+  const [active, setActive] = useState('AgentStudio');
   const [query, setQuery] = useState('');
   const [showCreate, setShowCreate] = useState(false);
   const [projectName, setProjectName] = useState('');
@@ -39,6 +40,7 @@ export default function App() {
   const filtered = projectList.filter(p => p.title.toLowerCase().includes(query.toLowerCase()));
 
   const nav = [
+    { label: 'AgentStudio', icon: Video },
     { label: 'Overview', icon: LayoutDashboard },
     { label: 'My Projects', icon: FolderOpen },
     { label: 'AI Assistant', icon: WandSparkles },
@@ -77,7 +79,7 @@ export default function App() {
       <main className="main-area">
         <header className="topbar"><button className="menu-toggle" onClick={() => setMobileMenu(true)}><Menu /></button><div className="breadcrumb">Workspace <ChevronRight size={14} /> <strong>{active}</strong></div><div className="top-actions"><div className="searchbox"><Search size={16} /><input placeholder="Search projects..." value={query} onChange={e => setQuery(e.target.value)} /></div><button className="icon-button" aria-label="Notifications"><Bell size={18} /></button><div className="top-avatar">B</div></div></header>
         <div className="page-content">
-          {active === 'AI Assistant' ? <AssistantPage /> : ['2D Studio','3D Studio','Character Assets','Chat Board','Stages'].includes(active) ? <StudioPage title={active} /> : active !== 'Overview' && active !== 'My Projects' ? <WorkspacePage title={active} /> : active === 'My Projects' ? <section className="all-projects-page"><div className="eyebrow"><Sparkles size={14}/> YOUR WORKSPACE</div><div className="all-projects-heading"><div><h1>My Projects</h1><p>All your creative work, in one place.</p></div><button className="primary-button" onClick={() => setShowCreate(true)}><Plus size={17}/> New project</button></div><div className="project-grid">{filtered.map(project => <article className="project-card clickable-project" key={project.title} onClick={() => setActive(`Project: ${project.title}`)}><div className={`project-thumb ${project.color}`}><div className="thumb-glow"></div><project.icon size={38}/></div><div className="project-info"><div><strong>{project.title}</strong><span>{project.kind}</span></div><ChevronRight size={18}/></div><div className="project-meta"><Clock3 size={13}/>{project.updated}</div></article>)}</div>{filtered.length === 0 && <div className="empty-state">No projects found. Create your first project.</div>}</section> : <>
+          {active === 'AgentStudio' ? <AgentStudioPage /> : active === 'AI Assistant' ? <AssistantPage /> : ['2D Studio','3D Studio','Character Assets','Chat Board','Stages'].includes(active) ? <StudioPage title={active} /> : active !== 'Overview' && active !== 'My Projects' ? <WorkspacePage title={active} /> : active === 'My Projects' ? <section className="all-projects-page"><div className="eyebrow"><Sparkles size={14}/> YOUR WORKSPACE</div><div className="all-projects-heading"><div><h1>My Projects</h1><p>All your creative work, in one place.</p></div><button className="primary-button" onClick={() => setShowCreate(true)}><Plus size={17}/> New project</button></div><div className="project-grid">{filtered.map(project => <article className="project-card clickable-project" key={project.title} onClick={() => setActive(`Project: ${project.title}`)}><div className={`project-thumb ${project.color}`}><div className="thumb-glow"></div><project.icon size={38}/></div><div className="project-info"><div><strong>{project.title}</strong><span>{project.kind}</span></div><ChevronRight size={18}/></div><div className="project-meta"><Clock3 size={13}/>{project.updated}</div></article>)}</div>{filtered.length === 0 && <div className="empty-state">No projects found. Create your first project.</div>}</section> : <>
           <section className="welcome-row"><div><div className="eyebrow"><Sparkles size={14} /> YOUR CREATIVE SPACE</div><h1>Bring your ideas <span>to life.</span></h1><p>One studio. Endless possibilities. What will you create today?</p></div><button className="primary-button" onClick={() => setShowCreate(true)}><Plus size={18} /> Create project</button></section>
           <section className="hero-card"><div className="hero-copy"><div className="hero-tag"><WandSparkles size={14} /> AI CREATION STUDIO</div><h2>Your imagination.<br /><span>Without limits.</span></h2><p>Turn a simple idea into videos, animations, images and stories — all in one creative workspace.</p><button className="hero-button" onClick={() => setActive('AI Video')}>Explore AI tools <ChevronRight size={17} /></button></div><div className="hero-art"><div className="orbit orbit-one"></div><div className="orbit orbit-two"></div><div className="orb-core"><WandSparkles size={48} /></div><div className="float-chip chip-one"><Film size={17} /> Video</div><div className="float-chip chip-two"><Cuboid size={17} /> 3D</div><div className="float-chip chip-three"><Image size={17} /> Images</div><div className="spark spark-one">✦</div><div className="spark spark-two">✧</div></div></section>
           <section className="section-block"><div className="section-heading"><div><h2>Creative tools</h2><p>Everything you need to make it happen.</p></div><button className="text-link" onClick={() => setActive('AI Video')}>View all <ChevronRight size={15} /></button></div><div className="tool-grid">{tools.map(tool => <button className="tool-card" key={tool.name} onClick={() => setActive(tool.name)}><div className={`tool-icon ${tool.tone}`}><tool.icon size={21} /></div><div className="tool-text"><strong>{tool.name}</strong><span>{tool.detail}</span></div><ChevronRight className="tool-arrow" size={17} /></button>)}</div></section>
