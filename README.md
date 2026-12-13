@@ -10,7 +10,8 @@ A private, responsive creative workspace for mobile and desktop. The project is 
 - Express API with health, assistant, agent-directory and agent-dispatch endpoints.
 - 100 specialist role definitions grouped into 10 teams, coordinated by one orchestrator.
 - AI Video workspace that sends a prompt to the orchestrator and displays selected specialist roles plus a production workflow.
-- Optional server-side connection to an OpenAI-compatible model endpoint. API keys stay in server environment variables.
+- Self-hosted Ollama model adapter (default, no third-party API key required) plus optional OpenAI-compatible provider adapter.
+- Real model-generated script production plans and assistant responses when the configured model server is reachable.
 
 ## Important status
 The 100 agents are specialist role definitions coordinated by one orchestrator, not 100 independent AI models. Without model environment variables, the API runs a local planner and returns transparent task plans; it does not generate full AI content. A real AI model must be selected/hosted and configured before generative chat and production plans work.
