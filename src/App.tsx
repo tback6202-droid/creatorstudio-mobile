@@ -49,6 +49,7 @@ export default function App() {
     const title = projectName.trim() || `New project ${projectList.length + 1}`;
     setProjectList([{ title, kind: 'New project', updated: 'Just created', color: 'violet', icon: Film }, ...projectList]);
     setShowCreate(false);
+    setProjectName('');
     setActive('My Projects');
   }
 
