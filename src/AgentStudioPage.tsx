@@ -42,7 +42,7 @@ export default function AgentStudioPage(){
       <div className="as-brand"><div className="as-brand-icon"><WandSparkles size={20}/></div><div><b>Agent<span>Studio</span></b><small>AI VIDEO PRODUCTION</small></div></div>
       <button className="as-new" onClick={()=>{setScript('');setPlan(null);setError('');setTab('Overview')}}><Plus size={17}/> New project</button>
       <div className="as-nav-label">WORKSPACE</div>
-      {['Home','Projects','Agents','Assets','Exports','Settings','Usage'].map((item,i)=><button key={item} className={'as-nav '+(tab===item||tab==='Overview'&&item==='Home'?'selected':'')} onClick={()=>setTab(item)}><span>{[Layers3,Film,Users,Image,Download,Settings2,Clock3][i]({size:17})}</span>{item}</button>)}
+      {['Home','Projects','Agents','Assets','Exports','Settings','Usage'].map((item,i)=>{const NavIcon=[Layers3,Film,Users,Image,Download,Settings2,Clock3][i];return <button key={item} className={'as-nav '+(tab===item||tab==='Overview'&&item==='Home'?'selected':'')} onClick={()=>setTab(item)}><span><NavIcon size={17}/></span>{item}</button>;})}
       <div className="as-sidebar-bottom"><div className="as-credit"><Sparkles size={17}/><b>Your creative studio</b><p>One script. A complete production workflow.</p></div><div className="as-profile"><div>B</div><span><b>Creator Bharat</b><small>Private workspace</small></span></div></div>
     </aside>
     <main className="as-main">
