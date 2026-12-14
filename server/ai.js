@@ -1,5 +1,10 @@
 const DEFAULT_OLLAMA_URL = 'http://127.0.0.1:11434';
 
+function openAICompatibleEndpoint(value) {
+  const url = value.trim().replace(/\\/+$/, '');
+  return /\\/chat\\/completions$/i.test(url) ? url : url + '/chat/completions';
+}
+
 function providerMode() {
   if (process.env.AI_PROVIDER === 'openai-compatible' && process.env.AI_PROVIDER_URL && process.env.AI_PROVIDER_KEY) return 'openai-compatible';
   return 'ollama';
@@ -27,7 +32,7 @@ export async function getAIStatus({ probe = false } = {}) {
 export async function generateWithAI({ system, messages, temperature = 0.7, maxTokens = 3000 }) {
   const mode = providerMode();
   if (mode === 'openai-compatible') {
-    const response = await fetch(process.env.AI_PROVIDER_URL, {
+    const response = await fetch(openAICompatibleEndpoint(process.env.AI_PROVIDER_URL), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.AI_PROVIDER_KEY },
       body: JSON.stringify({ model: process.env.AI_MODEL || 'default', temperature, max_tokens: maxTokens, messages: [{ role: 'system', content: system }, ...messages] }),
