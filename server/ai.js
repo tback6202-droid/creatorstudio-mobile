@@ -6,16 +6,20 @@ function openAICompatibleEndpoint(value) {
 }
 
 function providerMode() {
+  if (process.env.AI_PROVIDER === 'anthropic' && process.env.ANTHROPIC_API_KEY) return 'anthropic';
   if (process.env.AI_PROVIDER === 'openai-compatible' && process.env.AI_PROVIDER_URL && process.env.AI_PROVIDER_KEY) return 'openai-compatible';
   return 'ollama';
 }
 
 export async function getAIStatus({ probe = false } = {}) {
   const mode = providerMode();
+  if (mode === 'anthropic') {
+    return { provider: mode, configured: true, model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-20250514' };
+  }
   if (mode === 'openai-compatible') {
     return { provider: mode, configured: true, model: process.env.AI_MODEL || 'default' };
   }
-  const base = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_URL).replace(/\/$/, '');
+  const base = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_URL).replace(/\\/$/, '');
   const model = process.env.OLLAMA_MODEL || 'qwen2.5:7b';
   if (!probe) return { provider: 'ollama', configured: true, model, baseUrl: base };
   try {
@@ -31,6 +35,30 @@ export async function getAIStatus({ probe = false } = {}) {
 
 export async function generateWithAI({ system, messages, temperature = 0.7, maxTokens = 3000 }) {
   const mode = providerMode();
+  if (mode === 'anthropic') {
+    const response = await fetch(process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': process.env.ANTHROPIC_API_KEY,
+        'anthropic-version': '2023-06-01',
+      },
+      body: JSON.stringify({
+        model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-20250514',
+        max_tokens: maxTokens,
+        temperature,
+        system,
+        messages: messages.map(({ role, content }) => ({ role, content })),
+      }),
+      signal: AbortSignal.timeout(120000),
+    });
+    if (!response.ok) throw new Error('Claude API returned HTTP ' + response.status + ': ' + (await response.text()).slice(0, 300));
+    const data = await response.json();
+    const content = (data.content || []).filter((item) => item.type === 'text').map((item) => item.text).join('\\n');
+    if (!content) throw new Error('Claude returned an empty response.');
+    return content;
+  }
+
   if (mode === 'openai-compatible') {
     const response = await fetch(openAICompatibleEndpoint(process.env.AI_PROVIDER_URL), {
       method: 'POST',
@@ -45,7 +73,7 @@ export async function generateWithAI({ system, messages, temperature = 0.7, maxT
     return content;
   }
 
-  const base = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_URL).replace(/\/$/, '');
+  const base = (process.env.OLLAMA_BASE_URL || DEFAULT_OLLAMA_URL).replace(/\\/$/, '');
   const response = await fetch(base + '/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
